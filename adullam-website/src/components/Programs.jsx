@@ -92,8 +92,6 @@ const programs = [
         </div>
       </>
     ),
-    action: 'Sign Up',
-    actionUrl: 'https://tinyurl.com/thecallretreat2026',
   },
 ]
 
