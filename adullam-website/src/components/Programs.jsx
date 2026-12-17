@@ -1,3 +1,35 @@
+const retreatSchedule = [
+  {
+    day: 'Friday – Online',
+    sessions: [
+      ['7pm – 9pm', 'Teaching'],
+      ['9pm – 10pm', 'Prayer'],
+    ],
+  },
+  {
+    day: 'Saturday',
+    sessions: [
+      ['7am – 10am', 'Teaching'],
+      ['10am – 1pm', 'Prayer'],
+      ['1pm – 3pm', 'Meditation, Confession and Prayer'],
+      ['3pm – 4pm', 'Worship (30 minutes × 2)'],
+      ['4pm – 7pm', 'Rest'],
+      ['7pm – 9pm', 'Teaching (Online)'],
+      ['9pm – 10pm', 'Prayer (Online)'],
+    ],
+  },
+  {
+    day: 'Sunday',
+    sessions: [
+      ['9am – 10am', 'Prayer'],
+      ['10am – 11am', 'Worship'],
+      ['11am – 1pm', 'Teaching'],
+      ['1pm – 3pm', 'Feedback (Songs, Poems, Testimonies)'],
+      ['3pm onwards', 'Departure, Refreshment, Pictures'],
+    ],
+  },
+]
+
 const programs = [
   {
     frequency: 'Every day',
@@ -55,40 +87,36 @@ const programs = [
     details: <p>Building daily discipline and sensitivity to the Holy Spirit.</p>,
   },
   {
-    frequency: 'December 4–6, 2026',
+    frequency: 'In person + online',
     category: 'Quarterly Retreat',
-    categoryNote: '(THE DECEMBER EDITION IS FULLY ONLINE)',
-    title: 'The Call: Ananias of Damascus',
+    title: 'The Call 2027 – Naioth Ramah',
     details: (
       <>
-        <p className='mb-6 text-sm font-bold uppercase tracking-[0.16em]'>Online</p>
+        <div className='mb-6'>
+          <h3 className='font-bold'>Venue</h3>
+          <p>Great Hall, University of Nottingham</p>
+        </div>
 
         <div className='space-y-6'>
-          <div>
-            <p className='font-bold'>Friday, December 4</p>
-            <ul className='mt-2 space-y-1.5'>
-              <li>7:00 PM–9:00 PM — Teaching + Spoken Word</li>
-              <li>9:00 PM–10:00 PM — Praying</li>
-            </ul>
-          </div>
-
-          <div>
-            <p className='font-bold'>Saturday, December 5</p>
-            <ul className='mt-2 space-y-1.5'>
-              <li>7:00 AM–9:00 AM — Teaching + Spoken Word</li>
-              <li>9:00 AM–5:00 PM — Praying</li>
-              <li>7:00 PM–10:00 PM — Prayer &amp; Worship</li>
-            </ul>
-          </div>
-
-          <div>
-            <p className='font-bold'>Sunday, December 6</p>
-            <ul className='mt-2 space-y-1.5'>
-              <li>9:00 AM–5:00 PM — Prayer</li>
-              <li>7:00 PM–9:00 PM — Teaching + Spoken Word</li>
-              <li>9:00 PM–10:00 PM — Praying</li>
-            </ul>
-          </div>
+          {retreatSchedule.map(({ day, sessions }) => (
+            <table key={day} className='w-full text-left text-sm sm:text-base'>
+              <caption className='pb-2 text-left text-base font-bold sm:text-lg'>{day}</caption>
+              <thead className='border-b border-black/20'>
+                <tr>
+                  <th scope='col' className='w-28 pb-2 pr-3 sm:w-32'>Time</th>
+                  <th scope='col' className='pb-2'>Activity</th>
+                </tr>
+              </thead>
+              <tbody className='divide-y divide-black/10'>
+                {sessions.map(([time, activity]) => (
+                  <tr key={time}>
+                    <th scope='row' className='whitespace-nowrap py-2 pr-3 align-top font-medium'>{time}</th>
+                    <td className='py-2 align-top'>{activity}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
         </div>
       </>
     ),
@@ -123,16 +151,9 @@ function Programs() {
               >
                 <div className='flex items-start gap-3'>
                   <span className='h-px w-8 bg-[#C0AA95]' aria-hidden='true' />
-                  <div>
-                    <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#E3D6C8] sm:text-sm'>
-                      {program.category}
-                    </p>
-                    {program.categoryNote && (
-                      <p className='mt-2 max-w-sm text-[0.65rem] font-semibold uppercase leading-relaxed tracking-[0.14em] text-white/60 sm:text-xs'>
-                        {program.categoryNote}
-                      </p>
-                    )}
-                  </div>
+                  <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#E3D6C8] sm:text-sm'>
+                    {program.category}
+                  </p>
                 </div>
                 <h2 className='mt-12 max-w-2xl text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl'>
                   {program.title}
