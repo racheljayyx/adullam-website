@@ -12,7 +12,7 @@ const retreatSchedule = [
       ['7am – 10am', 'Teaching'],
       ['10am – 1pm', 'Prayer'],
       ['1pm – 3pm', 'Meditation, Confession and Prayer'],
-      ['3pm – 4pm', 'Worship (30 minutes × 2)'],
+      ['3pm – 4pm', 'Worship'],
       ['4pm – 7pm', 'Rest'],
       ['7pm – 9pm', 'Teaching (Online)'],
       ['9pm – 10pm', 'Prayer (Online)'],
