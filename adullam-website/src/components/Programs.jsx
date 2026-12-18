@@ -45,19 +45,6 @@ const programs = [
     action: "Let's Pray",
   },
   {
-    frequency: 'Every week',
-    category: 'Weekly prayer Saturday evening',
-    title: 'Prayer Call',
-    details: (
-      <p>
-        <span className='font-bold'>9:00 PM - 00:00 AM:</span> Prayer
-        <br />
-        Building daily discipline and sensitivity to the Holy Spirit.
-      </p>
-    ),
-    action: "Let's Pray",
-  },
-  {
     frequency: 'Saturday mornings',
     category: 'Weekly Bible study',
     title: (
