@@ -251,7 +251,7 @@ function Programs() {
                   Monthly Prayer &amp; Worship Meeting
                 </h3>
                 <p className='mt-6 text-xl font-semibold text-[#E3D6C8] sm:text-2xl'>
-                  7:00 PM – 12:00 AM
+                  7:00 PM – 11:00 AM
                 </p>
               </div>
             </div>
