@@ -64,14 +64,16 @@ const programs = [
     action: 'Join Here',
   },
   {
-    frequency: 'Every Thursday',
+    frequency: 'Mondays, Wednesdays and Fridays',
     category: 'Weekly fasting',
-    title: (
-      <>
-        Fast together <span className='font-bold'>every Thursday</span> (Breakfast Fast)
-      </>
+    title: 'Fast together',
+    details: (
+      <p>
+        <strong>Breakfast fast or 6pm–6am fast</strong>
+        <br />
+        Building daily discipline and sensitivity to the Holy Spirit.
+      </p>
     ),
-    details: <p>Building daily discipline and sensitivity to the Holy Spirit.</p>,
   },
   {
     frequency: 'In person + online',
